@@ -30,15 +30,21 @@ export default function SocialLinksRow({
   links = [
     { platform: 'Instagram', handle: '@auroradigital', href: '#', icon: 'Instagram' },
     { platform: 'YouTube', handle: 'Aurora Studio', href: '#', icon: 'Youtube' },
-    { platform: 'LinkedIn', handle: 'Aurora Digital Studio', href: '#', icon: 'Linkedin' }
-  ]
+    { platform: 'LinkedIn', handle: 'Aurora Digital Studio', href: '#', icon: 'Linkedin' },
+  ],
 }: Partial<SocialLinksRowProps>) {
   return (
     <AnimatedContent>
-      {headline && <h2 className="font-['Anton'] text-3xl md:text-4xl text-foreground mb-4">{headline}</h2>}
+      {headline && (
+        <h2 className="font-['Anton'] text-3xl md:text-4xl text-foreground mb-4">{headline}</h2>
+      )}
       <div className="grid gap-4 md:grid-cols-3">
         {links.map((link) => {
-          const chosenIcon = link.icon && platformIcons[link.icon] ? platformIcons[link.icon] : (platformIcons[link.platform] || <Music2 size={18} />);
+          const chosenIcon =
+            link.icon && platformIcons[link.icon]
+              ? platformIcons[link.icon]
+              : platformIcons[link.platform] || <Music2 size={18} />
+
           return (
             <a
               key={link.platform}
@@ -46,9 +52,15 @@ export default function SocialLinksRow({
               className="group rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent focus-visible:outline-accent"
             >
               <div className="flex items-center gap-2 text-accent">
-                {chosenIcon}{link.platform}
+                {chosenIcon}
+                <span>{link.platform}</span>
               </div>
               <p className="mt-2 font-['Bebas_Neue'] text-xl text-foreground">{link.handle}</p>
               <span className="mt-2 block h-[2px] w-0 bg-accent transition-all duration-300 group-hover:w-full" />
-
-... [truncated]
+            </a>
+          )
+        })}
+      </div>
+    </AnimatedContent>
+  )
+}
