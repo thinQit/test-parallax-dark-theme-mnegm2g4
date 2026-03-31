@@ -1,6 +1,6 @@
 'use client'
 
-import { Instagram, Linkedin, Music2, Youtube, Behance, Vimeo } from 'lucide-react'
+import { Instagram, Linkedin, Music2, Youtube, Globe, Video } from 'lucide-react'
 import { AnimatedContent } from '@/components/ui/effects/animated-content'
 
 // Accept missing icon and try to infer from platform
@@ -21,8 +21,8 @@ const platformIcons: Record<string, JSX.Element> = {
   YouTube: <Youtube size={18} />,
   Youtube: <Youtube size={18} />,
   Linkedin: <Linkedin size={18} />,
-  Behance: <Behance size={18} />,
-  Vimeo: <Vimeo size={18} />,
+  Behance: <Globe size={18} />,
+  Vimeo: <Video size={18} />,
 }
 
 export default function SocialLinksRow({
@@ -50,10 +50,5 @@ export default function SocialLinksRow({
               </div>
               <p className="mt-2 font-['Bebas_Neue'] text-xl text-foreground">{link.handle}</p>
               <span className="mt-2 block h-[2px] w-0 bg-accent transition-all duration-300 group-hover:w-full" />
-            </a>
-          );
-        })}
-      </div>
-    </AnimatedContent>
-  )
-}
+
+... [truncated]
